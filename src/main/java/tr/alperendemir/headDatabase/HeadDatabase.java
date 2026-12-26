@@ -124,27 +124,27 @@ public final class HeadDatabase extends JavaPlugin {
     /** Removes PLAYER_HEAD items whose textures value is not in the seed, for one player. */
     private void scanPlayerInventory(org.bukkit.entity.Player player, java.util.Set<String> known) {
         org.bukkit.inventory.ItemStack[] contents = player.getInventory().getStorageContents();
-            boolean changed = false;
-            for (int i = 0; i < contents.length; i++) {
-                org.bukkit.inventory.ItemStack stack = contents[i];
-                if (stack == null || stack.getType() != org.bukkit.Material.PLAYER_HEAD) {
-                    continue;
-                }
-                io.papermc.paper.datacomponent.item.ResolvableProfile profile =
-                        stack.getData(io.papermc.paper.datacomponent.DataComponentTypes.PROFILE);
-                if (profile == null) {
-                    continue;
-                }
-                for (com.destroystokyo.paper.profile.ProfileProperty property : profile.properties()) {
-                    if (property.getName().equals("textures") && !known.contains(property.getValue())) {
-                        contents[i] = null;
-                        changed = true;
-                    }
+        boolean changed = false;
+        for (int i = 0; i < contents.length; i++) {
+            org.bukkit.inventory.ItemStack stack = contents[i];
+            if (stack == null || stack.getType() != org.bukkit.Material.PLAYER_HEAD) {
+                continue;
+            }
+            io.papermc.paper.datacomponent.item.ResolvableProfile profile =
+                    stack.getData(io.papermc.paper.datacomponent.DataComponentTypes.PROFILE);
+            if (profile == null) {
+                continue;
+            }
+            for (com.destroystokyo.paper.profile.ProfileProperty property : profile.properties()) {
+                if (property.getName().equals("textures") && !known.contains(property.getValue())) {
+                    contents[i] = null;
+                    changed = true;
                 }
             }
-            if (changed) {
-                player.getInventory().setStorageContents(contents);
-            }
+        }
+        if (changed) {
+            player.getInventory().setStorageContents(contents);
+        }
     }
 
     public PluginConfig getHeadConfig() {
