@@ -1,0 +1,53 @@
+# Gradle / build output
+.gradle/
+build/
+out/
+*.class
+
+# IDEs
+.idea/
+*.iml
+.idea_modules/
+.vscode/
+
+# Run-paper / test servers (server folders, worlds, logs, libraries)
+run/
+run-*/
+
+# H2 database files (generated on first enable; seed is the .sql)
+*.mv.db
+*.lock.db
+*.trace.db
+
+# Harvester (local only; not part of the plugin)
+tools/harvest/
+data/cloak-profile/
+data/player-harvest.log
+data/player-checkpoint.json
+data/textures/
+
+# Python / Node tooling caches
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+
+# Superpowers session artefacts
+.superpowers/
+
+# Logs / crash dumps / heap dumps
+*.log
+hs_err_pid*
+replay_pid*
+*.hprof
+
+# Merge / editor leftovers
+*.orig
+*.rej
+*~
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini

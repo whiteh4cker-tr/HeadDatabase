@@ -1,0 +1,41 @@
+name: HeadDatabase
+version: '${version}'
+main: tr.alperendemir.headDatabase.HeadDatabase
+description: Fast and user-friendly plugin that allows you to obtain thousands of custom heads.
+author: alperendemir
+api-version: '26.4'
+folia-supported: true
+load: STARTUP
+
+dependencies:
+  server:
+    Vault:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    PlayerPoints:
+      load: BEFORE
+      required: false
+      join-classpath: true
+
+permissions:
+  headdb.open:
+    default: true
+  headdb.phead:
+    default: true
+  headdb.admin:
+    default: op
+  headdb.admin.showid:
+    default: op
+  headdb.admin.disabled:
+    default: op
+  headdb.admin.nocooldown:
+    default: op
+  headdb.category.*:
+    default: true
+  headdb.allow.buy.*:
+    default: true
+  headdb.free.*:
+    default: false
+  headdb.online.hide:
+    default: false
