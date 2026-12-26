@@ -226,8 +226,9 @@ public class HeadCommands {
             player.sendMessage(plugin.getMessages().component("messages.notEnoughMoney", "&cYou don't have enough money to do this!"));
             return 0;
         }
-        if (price > 0) {
-            plugin.getEconomy().charge(player, price);
+        if (price > 0 && !plugin.getEconomy().charge(player, price)) {
+            player.sendMessage(plugin.getMessages().component("messages.notEnoughMoney", "&cYou don't have enough money to do this!"));
+            return 0;
         }
         runOnPlayer(player, () -> player.getInventory().addItem(plugin.getHeadFactory().createPlayerHead(name)));
         return 1;

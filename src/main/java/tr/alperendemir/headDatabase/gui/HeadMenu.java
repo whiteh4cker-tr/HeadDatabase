@@ -166,8 +166,13 @@ public abstract class HeadMenu implements InventoryHolder {
             player.sendMessage(plugin.getMessages().component("messages.notEnoughSpace", "&cYou don't have enough space in your inventory!"));
             return false;
         }
-        if (price > 0) {
-            plugin.getEconomy().charge(player, price);
+        if (price > 0 && !plugin.getEconomy().charge(player, price)) {
+            // Payment failed between has() and charge() — do not give the head.
+            player.sendMessage(plugin.getMessages().component("messages.notEnoughMoney", "&cYou don't have enough money to do this!"));
+            if (config.getBoolean("close-inventory-on-failed-purchase", false)) {
+                player.closeInventory();
+            }
+            return false;
         }
         LAST_GIVE.put(player.getUniqueId(), System.currentTimeMillis());
         for (int i = 0; i < toGive; i++) {
@@ -208,8 +213,9 @@ public abstract class HeadMenu implements InventoryHolder {
             player.sendMessage(plugin.getMessages().component("messages.notEnoughMoney", "&cYou don't have enough money to do this!"));
             return false;
         }
-        if (price > 0) {
-            plugin.getEconomy().charge(player, price);
+        if (price > 0 && !plugin.getEconomy().charge(player, price)) {
+            player.sendMessage(plugin.getMessages().component("messages.notEnoughMoney", "&cYou don't have enough money to do this!"));
+            return false;
         }
         LAST_GIVE.put(player.getUniqueId(), System.currentTimeMillis());
         player.getInventory().addItem(plugin.getHeadFactory().createCustom(custom));

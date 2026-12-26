@@ -73,19 +73,33 @@ public final class HeadDatabase extends JavaPlugin {
     }
 
     private void selectEconomy() {
-        economy = new FreeEconomy();
+        String fallbackSymbol = config.getString("Economy-Currency", "$");
+        economy = new FreeEconomy(fallbackSymbol);
         if (!config.getBoolean("Economy-Enabled", false)) {
+            getLogger().info("Economy disabled (Economy-Enabled: false) — all heads are free.");
             return;
         }
+        String type = config.getString("Economy-Type", "currency").toLowerCase();
         try {
-            switch (config.getString("Economy-Type", "currency").toLowerCase()) {
-                case "item" -> economy = new tr.alperendemir.headDatabase.economy.ItemEconomy(config);
-                case "playerpoints" -> economy = new tr.alperendemir.headDatabase.economy.PlayerPointsEconomy();
-                default -> economy = new tr.alperendemir.headDatabase.economy.VaultEconomy(getServer().getPluginManager());
+            switch (type) {
+                case "item" -> {
+                    economy = new tr.alperendemir.headDatabase.economy.ItemEconomy(config);
+                    getLogger().info("Economy enabled: item (" + config.getString("Economy-Item", "gold_ingot") + ").");
+                }
+                case "playerpoints" -> {
+                    economy = new tr.alperendemir.headDatabase.economy.PlayerPointsEconomy();
+                    getLogger().info("Economy enabled: PlayerPoints.");
+                }
+                default -> {
+                    economy = new tr.alperendemir.headDatabase.economy.VaultEconomy(fallbackSymbol);
+                    getLogger().info("Economy enabled: Vault (currency).");
+                }
             }
         } catch (Exception e) {
-            getLogger().warning("Economy unavailable, heads are free: " + e.getMessage());
-            economy = new FreeEconomy();
+            // e.getMessage() is null for e.g. NoSuchMethodException, so name the class too.
+            getLogger().warning("Economy unavailable, heads are free: "
+                    + e.getClass().getSimpleName() + ": " + e.getMessage());
+            economy = new FreeEconomy(fallbackSymbol);
         }
     }
 

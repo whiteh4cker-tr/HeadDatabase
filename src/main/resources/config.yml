@@ -110,6 +110,20 @@ featured-tags:
   - "messages.recentHeads:11504:recent:1-1:12-31"
 
 # ECONOMY
+# Economy-Enabled: false = every head is free (no economy plugin needed).
+# Economy-Type picks how a head's price (e.g. alphabet-price: 100) is paid:
+#   currency    - Vault + an economy plugin (EssentialsX, CMI, ...). The price is
+#                 a currency amount, taken via Vault. Economy-Currency is only a
+#                 fallback display symbol used until the economy plugin reports
+#                 its own currency name.
+#   item        - No Vault needed. The price is a NUMBER OF ITEMS taken from the
+#                 player's inventory. Economy-Item is the material counted
+#                 (gold_ingot below = a head costs 100 gold ingots, not money).
+#                 Economy-ItemName / Economy-ItemLore / Economy-CustomModelData
+#                 optionally restrict which stacks count (display name, first
+#                 lore line, custom model data; -1 = any). Economy-NoNamedItems
+#                 lets unnamed stacks count even when Economy-ItemName is set.
+#   playerpoints - PlayerPoints plugin. The price is a number of points.
 Economy-Enabled: false
 Economy-Currency: "$"
 Economy-Type: currency

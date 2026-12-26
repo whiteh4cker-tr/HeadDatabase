@@ -35,20 +35,25 @@ public class ItemEconomy implements Economy {
             return false;
         }
         PlayerInventory inventory = player.getInventory();
+        ItemStack[] contents = inventory.getStorageContents();
         int remaining = amount;
-        for (ItemStack stack : inventory.getStorageContents()) {
+        for (int i = 0; i < contents.length && remaining > 0; i++) {
+            ItemStack stack = contents[i];
             if (stack == null || !rule.matches(describe(stack))) {
                 continue;
             }
             int take = Math.min(remaining, stack.getAmount());
-            stack.setAmount(stack.getAmount() - take);
             remaining -= take;
-            if (remaining == 0) {
-                break;
+            if (stack.getAmount() - take <= 0) {
+                // Clear the slot: a 0-amount stack left in the array would
+                // still occupy the slot (getStorageContents returns a copy).
+                inventory.setItem(i, null);
+            } else {
+                stack.setAmount(stack.getAmount() - take);
             }
         }
         player.updateInventory();
-        return true;
+        return true; // has() above guarantees `amount` matching items existed
     }
 
     @Override
@@ -79,7 +84,8 @@ public class ItemEconomy implements Economy {
             if (lore != null && !lore.isEmpty()) {
                 firstLore = PlainTextComponentSerializer.plainText().serialize(lore.get(0));
             }
-            cmd = meta.getCustomModelData();
+            // getCustomModelData() throws IllegalStateException when unset (Paper 26.x).
+            cmd = meta.hasCustomModelData() ? meta.getCustomModelData() : -1;
         }
         return new ItemDescriptor(stack.getType().name(), name, firstLore, cmd);
     }
